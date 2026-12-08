@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What´s in the box — Martin Korec</title>
+<meta name="description" content="Návrh loga a vizuální identity alternativní rockové kapely – gatefold obal LP a plakát k novému albu.">
+
+<style>
+  :root {
+    --paper: #D5CEC4;
+    --paper-dim: #ACA091;
+    --ink: #46392B;
+    --ink-soft: #55503F;
+    --pencil: #2A4B8D;
+    --pencil-soft: #B9C6E3;
+    --line: #C9C2AC;
+    --radius: 2px;
+    --gap: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: inherit; }
+  img { max-width: 100%; display: block; border-radius: var(--radius); }
+
+  header.site {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem var(--gap);
+    position: sticky;
+    top: 0;
+    background: #46392B;
+    color: #D5CEC4;
+    z-index: 10;
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { font-family: "Fraunces", serif; font-size: 1.1rem; font-weight: 600; }
+  .back {
+    text-decoration: none;
+    font-size: 0.95rem;
+    color: #D5CEC4;
+  }
+  .back:hover { color: var(--pencil-soft); }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(3rem, 8vw, 5rem) var(--gap) 6rem;
+  }
+
+  .project-header h1 {
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    max-width: 18ch;
+  }
+
+  .facts {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .facts dt {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--pencil);
+    margin: 0 0 0.3rem;
+  }
+  .facts dd { margin: 0; color: var(--ink-soft); }
+
+  .hero-image {
+    margin-top: 3rem;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, var(--pencil-soft), var(--paper-dim));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .prose {
+    margin-top: 3rem;
+    max-width: 65ch;
+  }
+  .prose p { color: var(--ink-soft); }
+  .prose h2 { font-size: 1.4rem; margin-top: 2.5rem; margin-bottom: 0.8rem; color: var(--ink); }
+
+  .gallery {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .gallery .ph {
+    aspect-ratio: 4 / 3;
+    background: var(--paper-dim);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 1rem;
+    border-radius: var(--radius);
+  }
+  .gallery img {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .next-project {
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .next-project a {
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-family: "Fraunces", serif;
+    border-bottom: 2px solid var(--pencil);
+  }
+  .next-project .label {
+    display: block;
+    font-family: "Work Sans", sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.4rem;
+  }
+
+  footer {
+    padding: 2rem var(--gap) 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; }
+  }
+  a:focus-visible { outline: 2px solid var(--pencil); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="logo">Martin Korec</div>
+  <a class="back" href="../index.html#prace">← Zpět na portfolio</a>
+</header>
+
+<main>
+  <div class="project-header">
+    <h1>What´s in the box</h1>
+    <dl class="facts">
+      <div>
+        <dt>Klient</dt>
+        <dd>Whats in the box</dd>
+      </div>
+      <div>
+        <dt>Typ práce</dt>
+        <dd>Brand identity</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="hero-image"><img src="../images/WITB_01.webp" alt="WITB_01"></div>
+
+  <div class="prose">
+    <h2>Zadání</h2>
+    <p>Zadáním bylo navrhnout logo, které kapelu jasně identifikuje a zároveň obstojí vedle vizuálů ostatních kapel na scéně – čitelné, osobité a dlouhodobě funkční napříč merchem, tiskovinami i digitálem. Logo se stalo výchozím bodem pro navazující materiály k nové desce, konkrétně gatefold obal LP a plakát. Cílem bylo, aby všechny prvky – typografie loga, grafický jazyk obalu a plakátu – fungovaly jako jeden ucelený systém, ne jako izolované kusy. Při návrhu gatefold obalu jsem řešil rozvržení pro dvoustránkové rozevírací provedení, včetně práce s formátem, skladem a tiskovými specifikacemi vinylu. Plakát pak přenáší stejný vizuální kód do samostatného formátu určeného k propagaci desky. Výsledkem je ucelená vizuální identita alba, která staví na srozumitelnosti loga a jeho konzistentním použití napříč všemi výstupy.
+
+</p>
+
+    </div>
+
+  <div class="gallery">
+    <img src="../images/WITB_02.webp" alt="WITB_02">
+    <img src="../images/WITB_03.webp" alt="WITB_03">
+    <img src="../images/WITB_04.webp" alt="WITB_04">
+    <img src="../images/WITB_05.webp" alt="WITB_05">
+    <img src="../images/WITB_06.webp" alt="WITB_06">
+    <img src="../images/WITB_07.webp" alt="WITB_07">
+  </div>
+
+  <div class="next-project">
+    <span class="label">Další projekt</span>
+    <a href="projekt-3.html">Bolehlav →</a>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 Martin Korec</span>
+</footer>
+
+</body>
+</html>
