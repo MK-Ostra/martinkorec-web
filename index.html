@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martin Korec — Ilustrace &amp; grafický design</title>
+<meta name="description" content="Portfolio ilustrátora a grafického designéra.">
+
+<style>
+  :root {
+    --paper: #D5CEC4;
+    --paper-dim: #ACA091;
+    --ink: #46392B;
+    --ink-soft: #55503F;
+    --pencil: #2A4B8D;
+    --pencil-soft: #B9C6E3;
+    --line: #C9C2AC;
+    --radius: 2px;
+    --gap: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: inherit; }
+
+  img { max-width: 100%; display: block; }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 var(--gap);
+  }
+
+  /* ---------- Header ---------- */
+  header.site {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem var(--gap);
+    position: sticky;
+    top: 0;
+    background: #46392B;
+    color: #D5CEC4;
+    z-index: 10;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logo {
+    font-family: "Fraunces", serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  nav.main a {
+    text-decoration: none;
+    margin-left: 2rem;
+    font-size: 0.95rem;
+    color: #D5CEC4;
+    transition: color 0.2s ease;
+  }
+  nav.main a:hover { color: var(--pencil-soft); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: clamp(4rem, 12vw, 8rem) var(--gap) clamp(3rem, 8vw, 5rem);
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    line-height: 1.02;
+    max-width: 16ch;
+  }
+
+  .hero .underline {
+    position: relative;
+    white-space: nowrap;
+  }
+  .hero .underline svg {
+    position: absolute;
+    left: 0;
+    bottom: -0.1em;
+    width: 100%;
+    height: 0.35em;
+  }
+
+  .hero p.role {
+    margin-top: 1.5rem;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 42ch;
+  }
+
+  .hero .tags {
+    margin-top: 2rem;
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .hero .tags span {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Work grid ---------- */
+  section.work {
+    padding: 2rem var(--gap) 5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .section-label span.no {
+    font-family: "Fraunces", serif;
+    color: var(--pencil);
+    font-size: 0.95rem;
+  }
+  .section-label h2 { font-size: 1.6rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .piece {
+    display: block;
+    text-decoration: none;
+    background: var(--paper-dim);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .piece:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -12px rgba(34, 31, 26, 0.25);
+  }
+
+  .piece .thumb {
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, var(--pencil-soft), var(--paper-dim));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .piece > img {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .piece .meta {
+    padding: 1rem 1.2rem 1.3rem;
+  }
+  .piece .meta h3 { font-size: 1.05rem; }
+  .piece .meta p {
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- About ---------- */
+  section.about {
+    padding: 3rem var(--gap) 5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--gap);
+    align-items: start;
+  }
+  @media (max-width: 700px) {
+    section.about { grid-template-columns: 1fr; }
+  }
+
+  section.about p { color: var(--ink-soft); max-width: 55ch; }
+
+  .about-photo {
+    margin-top: 1.5rem;
+    aspect-ratio: 1 / 1;
+    max-width: 240px;
+    background: linear-gradient(135deg, var(--pencil-soft), var(--paper-dim));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  /* ---------- Contact ---------- */
+  section.contact {
+    padding: 4rem var(--gap) 6rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 1px solid var(--line);
+    text-align: left;
+  }
+
+  section.contact h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    max-width: 14ch;
+  }
+
+  .contact-links {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .contact-links a:hover {
+    border-color: var(--pencil);
+    transform: translateY(-2px);
+  }
+  .contact-links .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  footer {
+    padding: 2rem var(--gap) 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--pencil);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="logo">Martin Korec</div>
+  <nav class="main">
+    <a href="#o-mne">O mně</a>
+    <a href="#prace">Práce</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>
+    Design, který má 
+    <span class="underline">charakter
+      <svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 8 C 40 2, 80 10, 120 5 S 180 2, 198 7" stroke="#2A4B8D" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    </span>.
+  </h1>
+  <p class="role">Jsem ilustrátor a grafický designér s 10+ lety praxe. Pomáhám značkám a klientům najít vizuální jazyk, který si lidé zapamatují.</p>
+  <div class="tags">
+    <span>Ilustrace</span>
+    <span>Branding</span>
+    <span>DTP</span>
+    <span>Editorial design</span>
+  </div>
+</section>
+
+<section class="about" id="o-mne">
+  <div>
+    <div class="section-label">
+      <span class="no">01</span>
+      <h2>O mně</h2>
+    </div>
+    <img src="Logo.webp" alt="Popis projektu">
+  </div>
+  <div>
+    <p>Jsem Martin, grafický designér a ilustrátor s více než 10 lety praktických zkušeností ve vizuální komunikaci, brandingu a tiskové produkci. Spolupracuji s hudebníky, kulturními projekty a malými firmami na tvorbě identit, které skutečně něco říkají – loga, plakáty, obaly a ilustrace, které působí upřímně a jsou navrženy tak, aby vydržely.
+
+Moje práce kombinuje tradiční řemeslo (tuš, pero, akvarel) s digitální precizností, což jí dodává ruční kvalitu, která vyniká ve světě plném šablon. Buduji vizuální jazyky pro značky a lidi, kterým záleží na tom, jak vypadají a co znamenají. Pokud na něčem pracujete a myslíte si, že bychom se k sobě hodili, rád se o tom dozvím.</p>
+  </div>
+</section>
+
+<section class="work" id="prace">
+  <div class="section-label">
+    <span class="no">02</span>
+    <h2>Vybrané práce</h2>
+  </div>
+  <div class="grid">
+
+    <a class="piece" href="prace/projekt-1.html">
+      <img src="Steewoo_HP.webp" alt="Steewoo_logo">
+      <div class="meta">
+        <h3>STEEWOO</h3>
+        <p>Brand design</p>
+      </div>
+    </a>
+
+    <a class="piece" href="prace/projekt-2.html">
+      <img src="WITB_HP.webp" alt="Whats in the box">
+      <div class="meta">
+        <h3>Whats in the box</h3>
+        <p>Brand identity</p>
+      </div>
+    </a>
+
+    <a class="piece" href="prace/projekt-3.html">
+      <img src="BOLEHLAV_HP.webp" alt="BOLEHLAV">
+      <div class="meta">
+        <h3>BOLEHLAV</h3>
+        <p>Ilustrace</p>
+      </div>
+    </a>
+
+    <a class="piece" href="prace/projekt-4.html">
+      <img src="BLADE_RUNNER_HP.webp" alt="BLADE RUNNER">
+      <div class="meta">
+        <h3>BLADE RUNNER</h3>
+        <p>DTP</p>
+      </div>
+    </a>
+
+    <a class="piece" href="prace/projekt-5.html">
+      <img src="PUSHTEEK_HP.webp" alt="PUSHTEEK FEST">
+      <div class="meta">
+        <h3>PUSHTEEK FEST</h3>
+        <p>Grafický design</p>
+      </div>
+    </a>
+
+    <a class="piece" href="prace/projekt-6.html">
+      <img src="WAJTAS_HP.webp" alt="WAJTAS">
+      <div class="meta">
+        <h3>WAJTAS</h3>
+        <p>Brand design</p>
+      </div>
+    </a>
+
+    <a class="piece" href="prace/projekt-7.html">
+      <img src="Frankie_Knuth_HP.webp" alt="Frankie Knuth">
+      <div class="meta">
+        <h3>Frankie Knuth</h3>
+        <p>Grafický design</p>
+      </div>
+    </a>
+
+    <a class="piece" href="prace/projekt-8.html">
+      <img src="ACID_ROW_HP.webp" alt="ACID ROW">
+      <div class="meta">
+        <h3>ACID ROW</h3>
+        <p>Ilustrace</p>
+      </div>
+    </a>
+
+    <a class="piece" href="prace/projekt-9.html">
+      <img src="Raselina_HP.webp" alt="Rašelina">
+      <div class="meta">
+        <h3>Rašelina</h3>
+        <p>Brand design</p>
+      </div>
+    </a>
+
+<section class="contact" id="kontakt">
+  <div class="section-label">
+    <span class="no">03</span>
+    <h2>Pojďme spolu tvořit</h2>
+  </div>
+  <p style="color: var(--ink-soft); max-width: 42ch;">Máš projekt, u kterého by se hodila silná vizuální identita nebo ilustrace? Napiš mi.</p>
+  <div class="contact-links">
+    <a href="mailto:mart.korec@gmail.com" aria-label="Email"><img class="icon" src="EMAIL.svg" alt="Email"></a>
+    <a href="https://www.instagram.com/korec_martin/" target="_blank" rel="noopener" aria-label="Instagram"><img class="icon" src="INSTAGRAM.svg" alt="Instagram"></a>
+    <a href="https://www.behance.net/m_thaw_k" target="_blank" rel="noopener" aria-label="Behance"><img class="icon" src="BEHANCE.svg" alt="Behance"></a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Martin Korec</span>
+</footer>
+
+</body>
+</html>
